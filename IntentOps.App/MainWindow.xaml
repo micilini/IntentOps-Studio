@@ -1,0 +1,108 @@
+<Window
+    x:Class="IntentOps.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    Title="IntentOps Studio"
+    Width="1280"
+    Height="780"
+    MinWidth="950"
+    MinHeight="650"
+    WindowStartupLocation="CenterScreen"
+    Background="{StaticResource IO.Brush.Background0}">
+    <Window.TaskbarItemInfo>
+        <TaskbarItemInfo
+            ProgressState="{Binding TaskbarProgressState}"
+            ProgressValue="{Binding TaskbarProgressValue}" />
+    </Window.TaskbarItemInfo>
+
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="{StaticResource IO.Color.Background0}" Offset="0" />
+                <GradientStop Color="{StaticResource IO.Color.Background1}" Offset="1" />
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="78" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border
+            Grid.Row="0"
+            Padding="24,14"
+            Background="#33111827"
+            BorderBrush="{StaticResource IO.Brush.PanelBorder}"
+            BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Border
+                    Width="48"
+                    Height="48"
+                    Background="{StaticResource IO.Brush.Primary}"
+                    CornerRadius="16">
+                    <materialDesign:PackIcon
+                        Width="26"
+                        Height="26"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Foreground="{StaticResource IO.Brush.TextStrong}"
+                        Kind="ChartTimelineVariant" />
+                </Border>
+
+                <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource IO.Text.Title}" Text="IntentOps Studio (v1.0.0)" />
+                    <TextBlock Style="{StaticResource IO.Text.Caption}" Text="Offline Conversation Intelligence Lab" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button
+                        Margin="0,0,8,0"
+                        AutomationProperties.Name="Go to home"
+                        Command="{Binding NavigateHomeCommand}"
+                        Style="{StaticResource IO.Button.IconPill}"
+                        ToolTip="Home">
+                        <materialDesign:PackIcon Kind="HomeOutline" />
+                    </Button>
+
+                    <Button
+                        Margin="0,0,8,0"
+                        AutomationProperties.Name="Go to projects"
+                        Command="{Binding NavigateProjectsCommand}"
+                        Style="{StaticResource IO.Button.IconPill}"
+                        ToolTip="Projects">
+                        <materialDesign:PackIcon Kind="FolderOutline" />
+                    </Button>
+
+                    <Button
+                        Margin="0,0,8,0"
+                        AutomationProperties.Name="Open current project folder"
+                        Command="{Binding OpenCurrentProjectFolderCommand}"
+                        IsEnabled="{Binding CanOpenCurrentProjectFolder}"
+                        Style="{StaticResource IO.Button.IconPill}"
+                        ToolTip="Open current project folder">
+                        <materialDesign:PackIcon Kind="FolderOpenOutline" />
+                    </Button>
+
+                    <Button
+                        AutomationProperties.Name="Open settings"
+                        Command="{Binding NavigateSettingsCommand}"
+                        Style="{StaticResource IO.Button.IconPill}"
+                        ToolTip="Settings">
+                        <materialDesign:PackIcon Kind="CogOutline" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ContentControl
+            Grid.Row="1"
+            Content="{Binding CurrentViewModel}" />
+    </Grid>
+</Window>

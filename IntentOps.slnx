@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+  </Folder>
+  <Project Path="IntentOps.App/IntentOps.App.csproj" />
+  <Project Path="IntentOps.Contracts/IntentOps.Contracts.csproj" />
+  <Project Path="IntentOps.Core.Tests/IntentOps.Core.Tests.csproj" />
+  <Project Path="IntentOps.Core/IntentOps.Core.csproj" />
+</Solution>

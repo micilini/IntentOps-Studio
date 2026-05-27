@@ -1,0 +1,541 @@
+<UserControl
+    x:Class="IntentOps.App.Views.DatasetView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="32">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Button
+                    AutomationProperties.Name="Back to dashboard"
+                    Command="{Binding BackToDashboardCommand}"
+                    Style="{StaticResource IO.Button.IconPill}"
+                    ToolTip="Back to dashboard">
+                    <materialDesign:PackIcon Kind="ArrowLeft" />
+                </Button>
+
+                <StackPanel Grid.Column="1" Margin="18,0,18,0">
+                    <TextBlock Style="{StaticResource IO.Text.Display}" Text="Dataset" />
+                    <TextBlock
+                        Margin="0,8,0,0"
+                        Style="{StaticResource IO.Text.Body}"
+                        Text="Build a training-ready dataset from your reviewed samples."
+                        TextWrapping="Wrap" />
+                </StackPanel>
+
+                <Button
+                    Grid.Column="2"
+                    MinWidth="160"
+                    VerticalAlignment="Top"
+                    Command="{Binding ContinueToTrainingCommand}"
+                    Content="Continue to training"
+                    IsEnabled="{Binding CanContinueToTraining}"
+                    Style="{StaticResource IO.Button.Primary}" />
+            </Grid>
+
+            <materialDesign:Card
+                Grid.Row="1"
+                Margin="0,28,0,0"
+                Style="{StaticResource IO.Card.Glass}"
+                Visibility="{Binding ShowDatasetViewer, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource IO.Text.Title}" Text="Dataset history" />
+                            <TextBlock
+                                Margin="0,6,0,0"
+                                Style="{StaticResource IO.Text.Body}"
+                                Text="Choose a previously built dataset to inspect it or use it for training."
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <WrapPanel Grid.Column="1" HorizontalAlignment="Right">
+                            <Button
+                                Margin="0,0,10,8"
+                                MinWidth="130"
+                                Command="{Binding ImportDatasetPackageCommand}"
+                                Content="Import dataset"
+                                Style="{StaticResource IO.Button.Secondary}" />
+
+                            <Button
+                                Margin="0,0,10,8"
+                                MinWidth="130"
+                                Command="{Binding ExportDatasetPackageCommand}"
+                                Content="Export package"
+                                IsEnabled="{Binding CanExport}"
+                                Style="{StaticResource IO.Button.Secondary}" />
+
+                            <Button
+                                Margin="0,0,10,8"
+                                MinWidth="130"
+                                Command="{Binding DeleteSelectedDatasetCommand}"
+                                Content="Delete dataset"
+                                Style="{StaticResource IO.Button.Secondary}" />
+
+                            <Button
+                                Margin="0,0,0,8"
+                                MinWidth="150"
+                                Command="{Binding CreateNewDatasetCommand}"
+                                Content="Create new dataset"
+                                Style="{StaticResource IO.Button.Secondary}" />
+                        </WrapPanel>
+                    </Grid>
+
+                    <Border
+                        Margin="0,16,0,18"
+                        Padding="14"
+                        Background="#DBEAFE"
+                        CornerRadius="14">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <materialDesign:PackIcon
+                                Width="22"
+                                Height="22"
+                                VerticalAlignment="Top"
+                                Foreground="#1D4ED8"
+                                Kind="InformationOutline" />
+
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="10,0,0,0"
+                                Foreground="#111827"
+                                Text="Dataset history lets you inspect datasets that were already built without generating a new one. Selecting a dataset here also makes it the active dataset for training."
+                                TextWrapping="Wrap" />
+                        </Grid>
+                    </Border>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Style="{StaticResource IO.Text.SectionLabel}" Text="Available datasets" />
+                            <ComboBox
+                                Margin="0,8,0,0"
+                                AutomationProperties.Name="Dataset history"
+                                DisplayMemberPath="DisplayNamePreview"
+                                ItemsSource="{Binding DatasetHistory}"
+                                SelectedItem="{Binding SelectedDatasetHistoryItem, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+
+                        <Border Grid.Column="2" Padding="16" Background="{StaticResource IO.Brush.PanelStrong}" CornerRadius="14">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource IO.Text.Caption}" Text="Selected dataset" />
+                                <TextBlock
+                                    Margin="0,6,0,0"
+                                    Style="{StaticResource IO.Text.Title}"
+                                    Text="{Binding SelectedDatasetTitlePreview}"
+                                    TextTrimming="CharacterEllipsis" />
+                                <TextBlock
+                                    Margin="0,6,0,0"
+                                    Style="{StaticResource IO.Text.Body}"
+                                    Text="{Binding SelectedDatasetSubtitle}"
+                                    TextWrapping="Wrap" />
+                                <TextBlock Margin="0,6,0,0" Style="{StaticResource IO.Text.Caption}" Text="{Binding SelectedDatasetCreatedAt}" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <materialDesign:Card
+                Grid.Row="2"
+                Margin="0,28,0,0"
+                Style="{StaticResource IO.Card.Glass}"
+                Visibility="{Binding ShowBuildPanel, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Style="{StaticResource IO.Text.Title}" Text="Build dataset" />
+
+                        <WrapPanel Grid.Column="1" HorizontalAlignment="Right">
+                            <Button
+                                Margin="0,0,10,8"
+                                Command="{Binding ImportDatasetPackageCommand}"
+                                Content="Import dataset"
+                                Style="{StaticResource IO.Button.Secondary}" />
+
+                            <Button
+                                Margin="0,0,0,8"
+                                AutomationProperties.Name="Cancel dataset creation"
+                                Command="{Binding CancelCreateDatasetCommand}"
+                                Content="Cancel"
+                                Style="{StaticResource IO.Button.Secondary}"
+                                Visibility="{Binding HasDatasetHistory, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                        </WrapPanel>
+                    </Grid>
+
+                    <Border
+                        Margin="0,14,0,18"
+                        Padding="14"
+                        Background="#DBEAFE"
+                        CornerRadius="14">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <materialDesign:PackIcon
+                                Width="22"
+                                Height="22"
+                                VerticalAlignment="Top"
+                                Foreground="#1D4ED8"
+                                Kind="InformationOutline" />
+
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="10,0,0,0"
+                                Foreground="#111827"
+                                Text="Build Dataset creates the local training files from your reviewed samples. Dataset name is optional; when empty, IntentOps generates a safe automatic name. Minimum examples defines how many samples each intent needs to be included. Drop weak intents removes intents with too little data. Balance classes prevents one intent from dominating the dataset, using Max samples per intent as the limit. Notes are saved with the dataset so you can document why this version was created."
+                                TextWrapping="Wrap" />
+                        </Grid>
+                    </Border>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="14" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="18" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="18" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Style="{StaticResource IO.Text.SectionLabel}" Text="Minimum examples" />
+                                <TextBox
+                                    Height="40"
+                                    Margin="0,8,0,0"
+                                    AutomationProperties.Name="Minimum examples per intent"
+                                    Text="{Binding MinExamplesPerIntent, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Style="{StaticResource IO.Text.SectionLabel}" Text="Max samples per intent" />
+                                <TextBox
+                                    Height="40"
+                                    Margin="0,8,0,0"
+                                    AutomationProperties.Name="Maximum samples per intent"
+                                    Text="{Binding MaxSamplesPerIntent, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Grid.Row="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <CheckBox
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                Content="Drop weak intents"
+                                Foreground="{StaticResource IO.Brush.TextStrong}"
+                                IsChecked="{Binding DropIntentsBelowMinimum}" />
+
+                            <CheckBox
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                Content="Balance classes"
+                                Foreground="{StaticResource IO.Brush.TextStrong}"
+                                IsChecked="{Binding BalanceClasses}" />
+                        </Grid>
+
+                        <StackPanel Grid.Row="4">
+                            <TextBlock Style="{StaticResource IO.Text.SectionLabel}" Text="Dataset name" />
+                            <TextBox
+                                Height="40"
+                                Margin="0,8,0,0"
+                                AutomationProperties.Name="Dataset name"
+                                MaxLength="30"
+                                Text="{Binding DatasetName, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="6">
+                            <TextBlock Style="{StaticResource IO.Text.SectionLabel}" Text="Notes" />
+                            <TextBox
+                                Margin="0,8,0,0"
+                                MinHeight="82"
+                                AcceptsReturn="True"
+                                AutomationProperties.Name="Dataset notes"
+                                MaxLength="200"
+                                Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}"
+                                TextWrapping="Wrap"
+                                VerticalScrollBarVisibility="Auto" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Button
+                        Margin="0,20,0,0"
+                        MinWidth="140"
+                        HorizontalAlignment="Right"
+                        Command="{Binding BuildDatasetCommand}"
+                        Content="{Binding BuildDatasetButtonText}"
+                        Style="{StaticResource IO.Button.Primary}" />
+                </StackPanel>
+            </materialDesign:Card>
+
+            <materialDesign:Card
+                Grid.Row="3"
+                Margin="0,24,0,0"
+                Style="{StaticResource IO.Card.Glass}"
+                Visibility="{Binding ShowSelectedDatasetDetails, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource IO.Text.Title}" Text="Dataset summary" />
+
+                    <Border
+                        Margin="0,14,0,18"
+                        Padding="14"
+                        Background="#DBEAFE"
+                        CornerRadius="14">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <materialDesign:PackIcon
+                                Width="22"
+                                Height="22"
+                                VerticalAlignment="Top"
+                                Foreground="#1D4ED8"
+                                Kind="InformationOutline" />
+
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="10,0,0,0"
+                                Foreground="#111827"
+                                Text="Dataset summary shows the size and coverage of the selected dataset. Use it to quickly confirm whether you have enough samples and intents before training."
+                                TextWrapping="Wrap" />
+                        </Grid>
+                    </Border>
+
+                    <UniformGrid Columns="3" Rows="1">
+                        <Border Margin="0,0,10,0" Padding="18" Background="{StaticResource IO.Brush.PanelStrong}" CornerRadius="14">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource IO.Text.Caption}" Text="Total samples" />
+                                <TextBlock Style="{StaticResource IO.Text.MetricValue}" Text="{Binding TotalSamples}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Margin="5,0,5,0" Padding="18" Background="{StaticResource IO.Brush.PanelStrong}" CornerRadius="14">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource IO.Text.Caption}" Text="Intents covered" />
+                                <TextBlock Style="{StaticResource IO.Text.MetricValue}" Text="{Binding IntentsCovered}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Margin="10,0,0,0" Padding="18" Background="{StaticResource IO.Brush.PanelStrong}" CornerRadius="14">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource IO.Text.Caption}" Text="Avg per intent" />
+                                <TextBlock Style="{StaticResource IO.Text.MetricValue}" Text="{Binding AverageSamplesPerIntentText}" />
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <materialDesign:Card
+                Grid.Row="4"
+                Margin="0,24,0,0"
+                Style="{StaticResource IO.Card.Glass}"
+                Visibility="{Binding ShowSelectedDatasetDetails, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource IO.Text.Title}" Text="Intent distribution" />
+
+                    <Border
+                        Margin="0,14,0,18"
+                        Padding="14"
+                        Background="#DBEAFE"
+                        CornerRadius="14">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <materialDesign:PackIcon
+                                Width="22"
+                                Height="22"
+                                VerticalAlignment="Top"
+                                Foreground="#1D4ED8"
+                                Kind="InformationOutline" />
+
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="10,0,0,0"
+                                Foreground="#111827"
+                                Text="Intent distribution shows how many samples each intent has. A very uneven distribution can make the model favor the largest intents during training."
+                                TextWrapping="Wrap" />
+                        </Grid>
+                    </Border>
+
+                    <DataGrid
+                        AutomationProperties.Name="Dataset intent distribution"
+                        AutoGenerateColumns="False"
+                        CanUserAddRows="False"
+                        IsReadOnly="True"
+                        ItemsSource="{Binding Distribution}"
+                        Style="{StaticResource IO.DataGrid.Standard}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding IntentId}" Header="Intent" Width="*" />
+                            <DataGridTextColumn Binding="{Binding SampleCount}" Header="Sample count" Width="160" />
+                            <DataGridTextColumn Binding="{Binding PercentageText}" Header="Percentage" Width="160" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <materialDesign:Card
+                Grid.Row="5"
+                Margin="0,24,0,0"
+                Style="{StaticResource IO.Card.Glass}"
+                Visibility="{Binding ShowSelectedDatasetDetails, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource IO.Text.Title}" Text="Warnings" />
+
+                    <Border
+                        Margin="0,14,0,18"
+                        Padding="14"
+                        Background="#DBEAFE"
+                        CornerRadius="14">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <materialDesign:PackIcon
+                                Width="22"
+                                Height="22"
+                                VerticalAlignment="Top"
+                                Foreground="#1D4ED8"
+                                Kind="InformationOutline" />
+
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="10,0,0,0"
+                                Foreground="#111827"
+                                Text="Warnings highlight dataset quality issues, such as intents with too few examples. They do not always block training, but they help you decide whether to review more samples first."
+                                TextWrapping="Wrap" />
+                        </Grid>
+                    </Border>
+
+                    <TextBlock
+                        Margin="0,0,0,12"
+                        Style="{StaticResource IO.Text.Body}"
+                        Text="No warnings for this dataset."
+                        Visibility="{Binding HasNoWarnings, Converter={StaticResource BooleanToVisibilityConverter}}" />
+
+                    <ItemsControl ItemsSource="{Binding Warnings}" Visibility="{Binding HasWarnings, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                    Margin="0,0,0,8"
+                                    Foreground="{StaticResource IO.Brush.Warning}"
+                                    Style="{StaticResource IO.Text.Body}"
+                                    Text="{Binding Message}"
+                                    TextWrapping="Wrap" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Margin="0,18,0,0" Style="{StaticResource IO.Text.Title}" Text="Preview" />
+                    <DataGrid
+                        Height="320"
+                        Margin="0,18,0,0"
+                        AutomationProperties.Name="Dataset sample preview"
+                        AutoGenerateColumns="False"
+                        CanUserAddRows="False"
+                        IsReadOnly="True"
+                        ItemsSource="{Binding PreviewSamples}"
+                        Style="{StaticResource IO.DataGrid.Standard}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding Text}" Header="Text" Width="2*" />
+                            <DataGridTextColumn Binding="{Binding Intent}" Header="Intent" Width="220" />
+                            <DataGridTextColumn Binding="{Binding SourceConversationId}" Header="Source conversation" Width="180" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <Grid Grid.Row="6" Margin="0,24,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock
+                    Foreground="{StaticResource IO.Brush.Secondary}"
+                    Style="{StaticResource IO.Text.Body}"
+                    Text="{Binding StatusMessage}"
+                    TextWrapping="Wrap"
+                    Visibility="{Binding StatusMessage, Converter={StaticResource NullToVisibilityConverter}}" />
+
+                <StackPanel
+                    Grid.Column="1"
+                    Margin="18,0,0,0"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+                    <Button
+                        Margin="0,0,10,0"
+                        Command="{Binding ExportJsonCommand}"
+                        Content="Export JSON"
+                        IsEnabled="{Binding CanExport}"
+                        Style="{StaticResource IO.Button.Secondary}" />
+                    <Button
+                        Margin="0,0,10,0"
+                        Command="{Binding ExportJsonlCommand}"
+                        Content="Export JSONL"
+                        IsEnabled="{Binding CanExport}"
+                        Style="{StaticResource IO.Button.Secondary}" />
+                    <Button
+                        Command="{Binding ExportCsvCommand}"
+                        Content="Export CSV"
+                        IsEnabled="{Binding CanExport}"
+                        Style="{StaticResource IO.Button.Secondary}" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

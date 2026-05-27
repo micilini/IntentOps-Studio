@@ -1,0 +1,306 @@
+<UserControl
+    x:Class="IntentOps.App.Views.RecommendationsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <UserControl.InputBindings>
+        <KeyBinding Key="F5" Command="{Binding RefreshCommand}" />
+    </UserControl.InputBindings>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="32">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button AutomationProperties.Name="Back to dashboard" Command="{Binding BackToDashboardCommand}" Style="{StaticResource IO.Button.IconPill}" ToolTip="Back to dashboard">
+                    <materialDesign:PackIcon Kind="ArrowLeft" />
+                </Button>
+                <StackPanel Grid.Column="1" Margin="18,0,0,0">
+                    <TextBlock Style="{StaticResource IO.Text.Display}" Text="Recommendations" />
+                    <TextBlock Margin="0,8,0,0" Style="{StaticResource IO.Text.Body}" Text="Turn review gaps and evaluation signals into actionable chatbot improvements." />
+                </StackPanel>
+                <WrapPanel Grid.Column="2" HorizontalAlignment="Right">
+                    <Button Margin="0,0,10,8" Command="{Binding RefreshCommand}" Content="Refresh" Style="{StaticResource IO.Button.Secondary}" ToolTip="Refresh recommendations (F5)" />
+                    <Button Margin="0,0,0,8" Command="{Binding ContinueToReportsCommand}" Content="Open reports" Style="{StaticResource IO.Button.Primary}" />
+                </WrapPanel>
+            </Grid>
+
+            <UniformGrid Grid.Row="1" Margin="0,28,0,0" Columns="4" Rows="1">
+                <materialDesign:Card Margin="0,0,12,0" Style="{StaticResource IO.Card.Glass}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource IO.Text.Caption}" Text="Total recommendations" />
+                        <TextBlock Style="{StaticResource IO.Text.MetricValue}" Text="{Binding TotalRecommendations}" />
+                    </StackPanel>
+                </materialDesign:Card>
+                <materialDesign:Card Margin="4,0,8,0" Style="{StaticResource IO.Card.Glass}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource IO.Text.Caption}" Text="Critical handoff candidates" />
+                        <TextBlock Style="{StaticResource IO.Text.MetricValue}" Text="{Binding CriticalHandoffCandidates}" />
+                    </StackPanel>
+                </materialDesign:Card>
+                <materialDesign:Card Margin="8,0,4,0" Style="{StaticResource IO.Card.Glass}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource IO.Text.Caption}" Text="Weak intents" />
+                        <TextBlock Style="{StaticResource IO.Text.MetricValue}" Text="{Binding WeakIntents}" />
+                    </StackPanel>
+                </materialDesign:Card>
+                <materialDesign:Card Margin="12,0,0,0" Style="{StaticResource IO.Card.Glass}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource IO.Text.Caption}" Text="Unknown samples" />
+                        <TextBlock Style="{StaticResource IO.Text.MetricValue}" Text="{Binding UnknownSamples}" />
+                    </StackPanel>
+                </materialDesign:Card>
+            </UniformGrid>
+
+            <materialDesign:Card Grid.Row="2" Margin="0,24,0,0" Style="{StaticResource IO.Card.Glass}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource IO.Text.Title}" Text="Model selection" />
+
+                    <Border Margin="0,14,0,18" Padding="14" Background="#DBEAFE" CornerRadius="14">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <materialDesign:PackIcon Width="22" Height="22" VerticalAlignment="Top" Foreground="#1D4ED8" Kind="InformationOutline" />
+                            <TextBlock Grid.Column="1" Margin="10,0,0,0" Foreground="#111827" Text="Select the trained model used to generate recommendations. Weak intent suggestions are based on the evaluation metrics of the selected model." TextWrapping="Wrap" />
+                        </Grid>
+                    </Border>
+
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource IO.Text.SectionLabel}" Text="Selected model" />
+                        <ComboBox AutomationProperties.Name="Recommendation model selection" Margin="0,8,0,0" DisplayMemberPath="DisplayNamePreview" IsTextSearchEnabled="True" ItemsSource="{Binding ModelOptions}" MaxDropDownHeight="260" SelectedItem="{Binding SelectedModelOption, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <materialDesign:Card Grid.Row="3" Margin="0,24,0,0" Style="{StaticResource IO.Card.Glass}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox AutomationProperties.Name="Search recommendations" materialDesign:HintAssist.Hint="Search" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                    <ComboBox
+                        Grid.Column="1"
+                        MinWidth="150"
+                        Margin="12,0,0,0"
+                        AutomationProperties.Name="Recommendation type filter"
+                        DisplayMemberPath="Label"
+                        HorizontalAlignment="Stretch"
+                        IsTextSearchEnabled="True"
+                        ItemsSource="{Binding TypeOptions}"
+                        MaxDropDownHeight="180"
+                        SelectedItem="{Binding SelectedType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <ComboBox
+                        Grid.Column="2"
+                        MinWidth="150"
+                        Margin="12,0,0,0"
+                        AutomationProperties.Name="Recommendation severity filter"
+                        DisplayMemberPath="Label"
+                        HorizontalAlignment="Stretch"
+                        IsTextSearchEnabled="True"
+                        ItemsSource="{Binding SeverityOptions}"
+                        MaxDropDownHeight="180"
+                        SelectedItem="{Binding SelectedSeverity, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <CheckBox Grid.Column="3" Margin="18,0,0,0" VerticalAlignment="Center" Content="Only actionable" IsChecked="{Binding OnlyActionable}" />
+                </Grid>
+            </materialDesign:Card>
+
+            <Grid Grid.Row="4" Margin="0,24,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.35*" />
+                    <ColumnDefinition Width="24" />
+                    <ColumnDefinition Width="0.9*" />
+                </Grid.ColumnDefinitions>
+
+                <materialDesign:Card Style="{StaticResource IO.Card.Glass}">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource IO.Text.Title}" Text="Recommendations" />
+                                <TextBlock Margin="0,6,0,0" Style="{StaticResource IO.Text.Caption}" Text="{Binding CurrentRecommendationIndexText}" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <Button Margin="0,0,8,0" Command="{Binding PreviousRecommendationCommand}" Content="Previous" Style="{StaticResource IO.Button.Secondary}" />
+                                <Button Command="{Binding NextRecommendationCommand}" Content="Next" Style="{StaticResource IO.Button.Secondary}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Border Margin="0,14,0,0" Padding="18" Background="{StaticResource IO.Brush.PanelStrong}" BorderBrush="{StaticResource IO.Brush.PanelBorder}" BorderThickness="1" CornerRadius="18" Visibility="{Binding HasCurrentRecommendation, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel DataContext="{Binding CurrentRecommendation}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel>
+                                        <WrapPanel>
+                                            <Border Margin="0,0,10,8" Padding="10,5" Background="{StaticResource IO.Brush.Panel}" CornerRadius="12">
+                                                <TextBlock Style="{StaticResource IO.Text.Caption}" Text="{Binding TypeDisplayText}" />
+                                            </Border>
+
+                                            <Border Margin="0,0,10,8" Padding="10,5" CornerRadius="12">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Background" Value="{StaticResource IO.Brush.Panel}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding SeverityDisplayText}" Value="Critical">
+                                                                <Setter Property="Background" Value="#33EF4444" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding SeverityDisplayText}" Value="High">
+                                                                <Setter Property="Background" Value="#33F59E0B" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding SeverityDisplayText}" Value="Medium">
+                                                                <Setter Property="Background" Value="#332563EB" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <TextBlock Style="{StaticResource IO.Text.Caption}" Text="{Binding SeverityDisplayText}" />
+                                            </Border>
+
+                                            <Border Margin="0,0,10,8" Padding="10,5" Background="{StaticResource IO.Brush.Panel}" CornerRadius="12">
+                                                <TextBlock Style="{StaticResource IO.Text.Caption}" Text="{Binding ActionableText}" />
+                                            </Border>
+                                        </WrapPanel>
+
+                                        <TextBlock Margin="10,8,0,0" Style="{StaticResource IO.Text.Title}" Text="{Binding TitlePreview}" TextWrapping="Wrap" />
+                                    </StackPanel>
+
+                                    <Border Grid.Column="1" Margin="16,0,0,0" Padding="12,8" Background="{StaticResource IO.Brush.Panel}" CornerRadius="14" VerticalAlignment="Top">
+                                        <StackPanel>
+                                            <TextBlock Style="{StaticResource IO.Text.Caption}" Text="Evidence" />
+                                            <TextBlock Margin="0,4,0,0" Style="{StaticResource IO.Text.Body}" Text="{Binding EvidenceCountText}" />
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+
+                                <Border Margin="0,16,0,0" Padding="14" Background="{StaticResource IO.Brush.Panel}" CornerRadius="14">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource IO.Text.SectionLabel}" Text="Reason" />
+                                        <TextBlock Margin="0,8,0,0" Style="{StaticResource IO.Text.Body}" Text="{Binding ReasonPreview}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Margin="0,12,0,0" Padding="14" Background="#332563EB" BorderBrush="{StaticResource IO.Brush.Primary}" BorderThickness="1" CornerRadius="14">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource IO.Text.SectionLabel}" Text="Suggested action" />
+                                        <TextBlock Margin="0,8,0,0" Style="{StaticResource IO.Text.Body}" Text="{Binding SuggestedActionPreview}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Margin="12 0 0 0" VerticalAlignment="Center" Style="{StaticResource IO.Text.Caption}" Text="{Binding RelatedIntentIdsText}" TextWrapping="Wrap" />
+                                    <Button Grid.Column="1" Margin="16,0,0,0" Command="{Binding ToggleSamplesCommand}" Content="Toggle evidence" IsEnabled="{Binding HasSamples}" Style="{StaticResource IO.Button.Secondary}" />
+                                </Grid>
+
+                                <ItemsControl Margin="0,12,0,0" ItemsSource="{Binding SampleTexts}" Visibility="{Binding AreSamplesExpanded, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Margin="0,0,0,8" Padding="12" Background="{StaticResource IO.Brush.Panel}" CornerRadius="12">
+                                                <TextBlock Style="{StaticResource IO.Text.Caption}" Text="{Binding}" TextWrapping="Wrap" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Margin="0,14,0,0" Padding="18" Background="{StaticResource IO.Brush.PanelStrong}" CornerRadius="18" Visibility="{Binding HasCurrentRecommendation, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                            <TextBlock HorizontalAlignment="Center" Style="{StaticResource IO.Text.Body}" Text="No recommendations match the current filters." />
+                        </Border>
+                    </StackPanel>
+                </materialDesign:Card>
+
+                <materialDesign:Card Grid.Column="2" Style="{StaticResource IO.Card.Glass}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource IO.Text.Title}" Text="Gaps" />
+
+                        <Border Margin="0,14,0,18" Padding="14" Background="#DBEAFE" CornerRadius="14">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <materialDesign:PackIcon Width="22" Height="22" VerticalAlignment="Top" Foreground="#1D4ED8" Kind="InformationOutline" />
+                                <TextBlock Grid.Column="1" Margin="10,0,0,0" Foreground="#111827" Text="Gaps are unknown or uncertain samples that may need new intents, better glossary terms or improved routing. Review them before creating a new dataset or retraining the model." TextWrapping="Wrap" />
+                            </Grid>
+                        </Border>
+
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock VerticalAlignment="Center" Style="{StaticResource IO.Text.Caption}" Text="{Binding CurrentGapIndexText}" />
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <Button Margin="0,0,8,0" Command="{Binding PreviousGapCommand}" Content="Previous" Style="{StaticResource IO.Button.Secondary}" />
+                                <Button Command="{Binding NextGapCommand}" Content="Next" Style="{StaticResource IO.Button.Secondary}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Border Padding="14" Background="{StaticResource IO.Brush.PanelStrong}" BorderBrush="{StaticResource IO.Brush.PanelBorder}" BorderThickness="1" CornerRadius="14" Visibility="{Binding HasCurrentGap, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel DataContext="{Binding CurrentGap}">
+                                <WrapPanel>
+                                    <Border Margin="0,0,8,8" Padding="10,5" Background="#332563EB" CornerRadius="12">
+                                        <TextBlock Style="{StaticResource IO.Text.Caption}" Text="{Binding SuggestedIntentPreview}" />
+                                    </Border>
+
+                                    <Border Margin="0,0,8,8" Padding="10,5" Background="{StaticResource IO.Brush.Panel}" CornerRadius="12">
+                                        <TextBlock Style="{StaticResource IO.Text.Caption}" Text="{Binding ConfidenceText}" />
+                                    </Border>
+                                </WrapPanel>
+
+                                <TextBlock Style="{StaticResource IO.Text.SectionLabel}" Text="Unknown sample" />
+                                <TextBlock Margin="0,8,0,0" Style="{StaticResource IO.Text.Body}" Text="{Binding UnknownSamplePreview}" TextWrapping="Wrap" />
+
+                                <TextBlock Margin="0,14,0,0" Style="{StaticResource IO.Text.SectionLabel}" Text="Reason" />
+                                <TextBlock Margin="0,8,0,0" Style="{StaticResource IO.Text.Caption}" Text="{Binding ReasonPreview}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Margin="0,14,0,0" Padding="14" Background="{StaticResource IO.Brush.PanelStrong}" CornerRadius="14" Visibility="{Binding HasCurrentGap, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                            <TextBlock Style="{StaticResource IO.Text.Body}" Text="No gaps match the current filters." />
+                        </Border>
+                    </StackPanel>
+                </materialDesign:Card>
+            </Grid>
+
+            <StackPanel Grid.Row="5" Margin="0,24,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
+                <TextBlock Margin="0,0,20,0" VerticalAlignment="Center" Foreground="{StaticResource IO.Brush.Secondary}" Style="{StaticResource IO.Text.Body}" Text="{Binding StatusMessage}" Visibility="{Binding StatusMessage, Converter={StaticResource NullToVisibilityConverter}}" />
+                <Button Margin="0,0,10,0" Command="{Binding ExportRecommendationsCommand}" Content="Export recommendations JSON" Style="{StaticResource IO.Button.Secondary}" />
+                <Button Margin="0,0,10,0" Command="{Binding ExportGapsCommand}" Content="Export gaps JSON" Style="{StaticResource IO.Button.Secondary}" />
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,139 @@
+<Window
+    x:Class="IntentOps.App.Views.Dialogs.NewProjectDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    Title="New project"
+    Width="520"
+    Height="650"
+    WindowStartupLocation="CenterOwner"
+    ResizeMode="NoResize"
+    FocusManager.FocusedElement="{Binding ElementName=NameTextBox}"
+    Background="{StaticResource IO.Brush.Background0}">
+    <Grid Margin="20">
+        <materialDesign:Card Style="{StaticResource IO.Card.Glass}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel>
+                    <TextBlock Style="{StaticResource IO.Text.Title}" Text="Create a new project" />
+                    <TextBlock
+                        Margin="0,8,0,0"
+                        Style="{StaticResource IO.Text.Body}"
+                        Text="Start a local offline workspace for a chatbot or assistant."
+                        TextWrapping="Wrap" />
+                </StackPanel>
+
+                <ScrollViewer
+                    Grid.Row="1"
+                    Margin="0,24,0,16"
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,0,14,0">
+                        <TextBlock Style="{StaticResource IO.Text.Caption}" Text="Name" />
+                        <TextBox
+                            Height="40"
+                            x:Name="NameTextBox"
+                            AutomationProperties.Name="Project name"
+                            Margin="0,6,0,14"
+                            Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Style="{StaticResource IO.Text.Caption}" Text="Description" />
+                        <TextBox
+                            Height="82"
+                            Margin="0,6,0,14"
+                            AcceptsReturn="True"
+                            AutomationProperties.Name="Project description"
+                            Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                            TextWrapping="Wrap"
+                            VerticalScrollBarVisibility="Auto" />
+
+                        <TextBlock Style="{StaticResource IO.Text.Caption}" Text="Language" />
+                        <ComboBox
+                            Margin="0,6,0,14"
+                            AutomationProperties.Name="Project language"
+                            HorizontalAlignment="Stretch"
+                            IsTextSearchEnabled="True"
+                            ItemsSource="{Binding AvailableLanguages}"
+                            MaxDropDownHeight="180"
+                            SelectedItem="{Binding Language, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Style="{StaticResource IO.Text.Caption}" Text="Industry" />
+                        <TextBox
+                            Height="40"
+                            AutomationProperties.Name="Project industry"
+                            Margin="0,6,0,0"
+                            Text="{Binding Industry, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <CheckBox
+                            Margin="0,18,0,0"
+                            AutomationProperties.Name="Encrypt local project database"
+                            Content="Encrypt local project database"
+                            IsChecked="{Binding EncryptDatabase, Mode=TwoWay}" />
+
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            Style="{StaticResource IO.Text.Caption}"
+                            Text="Unencrypted projects store imported conversation text in plain SQLite files on this computer."
+                            TextWrapping="Wrap"
+                            Visibility="{Binding EncryptDatabase, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
+
+                        <StackPanel Visibility="{Binding EncryptDatabase, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <TextBlock
+                                Margin="0,14,0,0"
+                                Style="{StaticResource IO.Text.Caption}"
+                                Text="Project password" />
+                            <PasswordBox
+                                x:Name="DatabasePasswordBox"
+                                Margin="0,6,0,14"
+                                AutomationProperties.Name="Project database password"
+                                PasswordChanged="OnDatabasePasswordChanged" />
+
+                            <TextBlock Style="{StaticResource IO.Text.Caption}" Text="Confirm password" />
+                            <PasswordBox
+                                x:Name="ConfirmDatabasePasswordBox"
+                                Margin="0,6,0,8"
+                                AutomationProperties.Name="Confirm project database password"
+                                PasswordChanged="OnConfirmDatabasePasswordChanged" />
+
+                            <TextBlock
+                                Style="{StaticResource IO.Text.Caption}"
+                                Text="IntentOps cannot recover this password. Keep it safe."
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <TextBlock
+                            Margin="0,14,0,0"
+                            Foreground="{StaticResource IO.Brush.Danger}"
+                            Style="{StaticResource IO.Text.Caption}"
+                            Text="{Binding ErrorMessage}"
+                            Visibility="{Binding ErrorMessage, Converter={StaticResource NullToVisibilityConverter}}" />
+                    </StackPanel>
+                </ScrollViewer>
+
+                <StackPanel
+                    Grid.Row="2"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+                    <Button
+                        Margin="0,0,10,0"
+                        AutomationProperties.Name="Cancel new project"
+                        Command="{Binding CancelCommand}"
+                        Content="Cancel"
+                        IsCancel="True"
+                        Style="{StaticResource IO.Button.Secondary}" />
+                    <Button
+                        AutomationProperties.Name="Create project"
+                        Command="{Binding CreateCommand}"
+                        Content="Create"
+                        IsDefault="True"
+                        Style="{StaticResource IO.Button.Primary}" />
+                </StackPanel>
+            </Grid>
+        </materialDesign:Card>
+    </Grid>
+</Window>

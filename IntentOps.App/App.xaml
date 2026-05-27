@@ -1,0 +1,316 @@
+<Application
+    x:Class="IntentOps.App.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="clr-namespace:IntentOps.App.Converters"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:viewModels="clr-namespace:IntentOps.App.ViewModels"
+    xmlns:views="clr-namespace:IntentOps.App.Views">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <materialDesign:BundledTheme BaseTheme="Dark" PrimaryColor="Indigo" SecondaryColor="Cyan" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign2.Defaults.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <DataTemplate DataType="{x:Type viewModels:WelcomeViewModel}">
+                <views:WelcomeView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:SettingsViewModel}">
+                <views:SettingsView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:ProjectDashboardViewModel}">
+                <views:ProjectDashboardView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:BusinessProfileViewModel}">
+                <views:BusinessProfileView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:ImportConversationsViewModel}">
+                <views:ImportConversationsView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:ImportProgressViewModel}">
+                <views:ImportProgressView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:ReviewSamplesViewModel}">
+                <views:ReviewSamplesView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:DatasetViewModel}">
+                <views:DatasetView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:TrainModelViewModel}">
+                <views:TrainModelView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:EvaluationViewModel}">
+                <views:EvaluationView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:RecommendationsViewModel}">
+                <views:RecommendationsView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:ReportsViewModel}">
+                <views:ReportsView />
+            </DataTemplate>
+
+            <Color x:Key="IO.Color.Primary">#4F46E5</Color>
+            <Color x:Key="IO.Color.PrimaryHover">#6366F1</Color>
+            <Color x:Key="IO.Color.PrimaryPressed">#4338CA</Color>
+            <Color x:Key="IO.Color.Secondary">#0EA5E9</Color>
+            <Color x:Key="IO.Color.Accent">#14B8A6</Color>
+            <Color x:Key="IO.Color.Success">#10B981</Color>
+            <Color x:Key="IO.Color.Warning">#F59E0B</Color>
+            <Color x:Key="IO.Color.Danger">#EF4444</Color>
+            <Color x:Key="IO.Color.Background0">#0B1020</Color>
+            <Color x:Key="IO.Color.Background1">#111827</Color>
+            <Color x:Key="IO.Color.Panel">#CC1F2937</Color>
+            <Color x:Key="IO.Color.PanelStrong">#EA1F2937</Color>
+            <Color x:Key="IO.Color.PanelBorder">#663B82F6</Color>
+            <Color x:Key="IO.Color.TextStrong">#F8FAFC</Color>
+            <Color x:Key="IO.Color.TextMuted">#94A3B8</Color>
+            <Color x:Key="IO.Color.TableRowAlt">#14FFFFFF</Color>
+            <Color x:Key="IO.Color.MetricGood">#34D399</Color>
+            <Color x:Key="IO.Color.MetricBad">#F87171</Color>
+            <Color x:Key="IO.Color.ComboBoxBackground">#1c2634</Color>
+            <Color x:Key="IO.Color.ComboBoxBorder">#3f51b5</Color>
+            <Color x:Key="IO.Color.ComboBoxPopupHover">#263244</Color>
+
+            <SolidColorBrush x:Key="IO.Brush.Primary" Color="{StaticResource IO.Color.Primary}" />
+            <SolidColorBrush x:Key="IO.Brush.PrimaryHover" Color="{StaticResource IO.Color.PrimaryHover}" />
+            <SolidColorBrush x:Key="IO.Brush.PrimaryPressed" Color="{StaticResource IO.Color.PrimaryPressed}" />
+            <SolidColorBrush x:Key="IO.Brush.Secondary" Color="{StaticResource IO.Color.Secondary}" />
+            <SolidColorBrush x:Key="IO.Brush.Accent" Color="{StaticResource IO.Color.Accent}" />
+            <SolidColorBrush x:Key="IO.Brush.Success" Color="{StaticResource IO.Color.Success}" />
+            <SolidColorBrush x:Key="IO.Brush.Warning" Color="{StaticResource IO.Color.Warning}" />
+            <SolidColorBrush x:Key="IO.Brush.Danger" Color="{StaticResource IO.Color.Danger}" />
+            <SolidColorBrush x:Key="IO.Brush.Background0" Color="{StaticResource IO.Color.Background0}" />
+            <SolidColorBrush x:Key="IO.Brush.Background1" Color="{StaticResource IO.Color.Background1}" />
+            <SolidColorBrush x:Key="IO.Brush.Panel" Color="{StaticResource IO.Color.Panel}" />
+            <SolidColorBrush x:Key="IO.Brush.PanelStrong" Color="{StaticResource IO.Color.PanelStrong}" />
+            <SolidColorBrush x:Key="IO.Brush.PanelBorder" Color="{StaticResource IO.Color.PanelBorder}" />
+            <SolidColorBrush x:Key="IO.Brush.TextStrong" Color="{StaticResource IO.Color.TextStrong}" />
+            <SolidColorBrush x:Key="IO.Brush.TextMuted" Color="{StaticResource IO.Color.TextMuted}" />
+            <SolidColorBrush x:Key="IO.Brush.TableRowAlt" Color="{StaticResource IO.Color.TableRowAlt}" />
+            <SolidColorBrush x:Key="IO.Brush.MetricGood" Color="{StaticResource IO.Color.MetricGood}" />
+            <SolidColorBrush x:Key="IO.Brush.MetricBad" Color="{StaticResource IO.Color.MetricBad}" />
+            <SolidColorBrush x:Key="IO.Brush.ComboBoxBackground" Color="{StaticResource IO.Color.ComboBoxBackground}" />
+            <SolidColorBrush x:Key="IO.Brush.ComboBoxBorder" Color="{StaticResource IO.Color.ComboBoxBorder}" />
+            <SolidColorBrush x:Key="IO.Brush.ComboBoxPopupHover" Color="{StaticResource IO.Color.ComboBoxPopupHover}" />
+            <SolidColorBrush x:Key="MaterialDesignPaper" Color="{StaticResource IO.Color.ComboBoxBackground}" />
+            <SolidColorBrush x:Key="MaterialDesignCardBackground" Color="{StaticResource IO.Color.ComboBoxBackground}" />
+            <SolidColorBrush x:Key="MaterialDesign.Brush.TextBox.Background" Color="{StaticResource IO.Color.ComboBoxBackground}" />
+            <SolidColorBrush x:Key="MaterialDesign.Brush.TextBox.Border" Color="{StaticResource IO.Color.ComboBoxBorder}" />
+            <SolidColorBrush x:Key="MaterialDesign.Brush.ComboBox.Background" Color="{StaticResource IO.Color.ComboBoxBackground}" />
+            <SolidColorBrush x:Key="MaterialDesign.Brush.ComboBox.Border" Color="{StaticResource IO.Color.ComboBoxBorder}" />
+            <SolidColorBrush x:Key="MaterialDesign.Brush.PopupBox.Background" Color="{StaticResource IO.Color.ComboBoxBackground}" />
+            <SolidColorBrush x:Key="MaterialDesign.Brush.Card.Background" Color="{StaticResource IO.Color.ComboBoxBackground}" />
+            <SolidColorBrush x:Key="MaterialDesign.Brush.Background" Color="{StaticResource IO.Color.ComboBoxBackground}" />
+            <SolidColorBrush x:Key="MaterialDesign.Brush.Surface" Color="{StaticResource IO.Color.ComboBoxBackground}" />
+
+            <FontFamily x:Key="IO.Font.Primary">Segoe UI Variable, Segoe UI</FontFamily>
+            <FontFamily x:Key="IO.Font.Mono">Cascadia Mono, Consolas</FontFamily>
+
+            <Style x:Key="IO.Text.Display" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource IO.Font.Primary}" />
+                <Setter Property="FontSize" Value="38" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{StaticResource IO.Brush.TextStrong}" />
+            </Style>
+
+            <Style x:Key="IO.Text.Title" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource IO.Font.Primary}" />
+                <Setter Property="FontSize" Value="22" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{StaticResource IO.Brush.TextStrong}" />
+            </Style>
+
+            <Style x:Key="IO.Text.SectionLabel" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource IO.Font.Primary}" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{StaticResource IO.Brush.TextStrong}" />
+            </Style>
+
+            <Style x:Key="IO.Text.Body" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource IO.Font.Primary}" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Foreground" Value="{StaticResource IO.Brush.TextStrong}" />
+            </Style>
+
+            <Style x:Key="IO.Text.Caption" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource IO.Font.Primary}" />
+                <Setter Property="FontSize" Value="11.5" />
+                <Setter Property="Foreground" Value="{StaticResource IO.Brush.TextMuted}" />
+            </Style>
+
+            <Style x:Key="IO.Text.MetricValue" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource IO.Font.Primary}" />
+                <Setter Property="FontSize" Value="28" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{StaticResource IO.Brush.TextStrong}" />
+            </Style>
+
+            <Style x:Key="IO.Card.Glass" TargetType="materialDesign:Card">
+                <Setter Property="UniformCornerRadius" Value="18" />
+                <Setter Property="Background" Value="{StaticResource IO.Brush.Panel}" />
+                <Setter Property="BorderBrush" Value="{StaticResource IO.Brush.PanelBorder}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="24" />
+            </Style>
+
+            <Style x:Key="IO.Button.Primary" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+                <Setter Property="Background" Value="{StaticResource IO.Brush.Primary}" />
+                <Setter Property="Foreground" Value="{StaticResource IO.Brush.TextStrong}" />
+                <Setter Property="Padding" Value="18,8" />
+                <Setter Property="MinHeight" Value="38" />
+            </Style>
+
+            <Style x:Key="IO.Button.Secondary" TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+                <Setter Property="Foreground" Value="{StaticResource IO.Brush.TextStrong}" />
+                <Setter Property="BorderBrush" Value="{StaticResource IO.Brush.PanelBorder}" />
+                <Setter Property="Padding" Value="18,8" />
+                <Setter Property="MinHeight" Value="38" />
+            </Style>
+
+            <Style x:Key="IO.Button.Danger" TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+                <Setter Property="Foreground" Value="{StaticResource IO.Brush.Danger}" />
+                <Setter Property="BorderBrush" Value="{StaticResource IO.Brush.Danger}" />
+                <Setter Property="Padding" Value="18,8" />
+                <Setter Property="MinHeight" Value="38" />
+            </Style>
+
+            <Style x:Key="IO.Button.IconPill" TargetType="Button" BasedOn="{StaticResource MaterialDesignIconButton}">
+                <Setter Property="Width" Value="42" />
+                <Setter Property="Height" Value="42" />
+                <Setter Property="Foreground" Value="{StaticResource IO.Brush.TextStrong}" />
+                <Setter Property="Background" Value="{StaticResource IO.Brush.Panel}" />
+            </Style>
+
+            <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignOutlinedTextBox}">
+                <Setter Property="Foreground" Value="{StaticResource IO.Brush.TextStrong}" />
+                <Setter Property="Background" Value="#22111827" />
+                <Setter Property="BorderBrush" Value="{StaticResource IO.Brush.PanelBorder}" />
+                <Setter Property="CaretBrush" Value="{StaticResource IO.Brush.TextStrong}" />
+                <Setter Property="SelectionBrush" Value="{StaticResource IO.Brush.Primary}" />
+                <Setter Property="Padding" Value="10,6" />
+            </Style>
+
+            <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource MaterialDesignOutlinedComboBox}">
+                <Setter Property="MinHeight" Value="42" />
+                <Setter Property="Height" Value="42" />
+                <Setter Property="Padding" Value="12,0,8,0" />
+                <Setter Property="Foreground" Value="{StaticResource IO.Brush.TextStrong}" />
+                <Setter Property="Background" Value="{StaticResource IO.Brush.ComboBoxBackground}" />
+                <Setter Property="BorderBrush" Value="{StaticResource IO.Brush.ComboBoxBorder}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+                <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+                <Setter Property="materialDesign:HintAssist.Foreground" Value="{StaticResource IO.Brush.TextStrong}" />
+                <Setter Property="materialDesign:TextFieldAssist.HasFilledTextField" Value="False" />
+                <Setter Property="materialDesign:TextFieldAssist.DecorationVisibility" Value="Hidden" />
+
+                <Setter Property="ItemContainerStyle">
+                    <Setter.Value>
+                        <Style TargetType="{x:Type ComboBoxItem}">
+                            <Setter Property="MinHeight" Value="34" />
+                            <Setter Property="Padding" Value="12,8" />
+                            <Setter Property="Foreground" Value="{StaticResource IO.Brush.TextStrong}" />
+                            <Setter Property="Background" Value="{StaticResource IO.Brush.ComboBoxBackground}" />
+                            <Setter Property="BorderBrush" Value="{StaticResource IO.Brush.ComboBoxBorder}" />
+                            <Setter Property="BorderThickness" Value="0" />
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="VerticalContentAlignment" Value="Center" />
+
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource IO.Brush.ComboBoxPopupHover}" />
+                                </Trigger>
+
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource IO.Brush.ComboBoxPopupHover}" />
+                                    <Setter Property="Foreground" Value="{StaticResource IO.Brush.TextStrong}" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="BorderBrush" Value="{StaticResource IO.Brush.ComboBoxBorder}" />
+                        <Setter Property="Background" Value="{StaticResource IO.Brush.ComboBoxBackground}" />
+                    </Trigger>
+
+                    <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                        <Setter Property="BorderBrush" Value="{StaticResource IO.Brush.ComboBoxBorder}" />
+                        <Setter Property="Background" Value="{StaticResource IO.Brush.ComboBoxBackground}" />
+                    </Trigger>
+
+                    <Trigger Property="IsDropDownOpen" Value="True">
+                        <Setter Property="BorderBrush" Value="{StaticResource IO.Brush.ComboBoxBorder}" />
+                        <Setter Property="Background" Value="{StaticResource IO.Brush.ComboBoxBackground}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style TargetType="CheckBox" BasedOn="{StaticResource MaterialDesignCheckBox}">
+                <Setter Property="Foreground" Value="{StaticResource IO.Brush.TextStrong}" />
+            </Style>
+
+            <Style TargetType="{x:Type ComboBoxItem}">
+                <Setter Property="Foreground" Value="{StaticResource IO.Brush.TextStrong}" />
+                <Setter Property="Background" Value="{StaticResource IO.Brush.ComboBoxBackground}" />
+                <Setter Property="BorderBrush" Value="{StaticResource IO.Brush.ComboBoxBorder}" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="MinHeight" Value="34" />
+                <Setter Property="Padding" Value="12,8" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="{StaticResource IO.Brush.ComboBoxPopupHover}" />
+                    </Trigger>
+
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Background" Value="{StaticResource IO.Brush.ComboBoxPopupHover}" />
+                        <Setter Property="Foreground" Value="{StaticResource IO.Brush.TextStrong}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="IO.ProgressBar.Brand" TargetType="ProgressBar" BasedOn="{StaticResource MaterialDesignLinearProgressBar}">
+                <Setter Property="Foreground" Value="{StaticResource IO.Brush.Primary}" />
+                <Setter Property="Height" Value="8" />
+            </Style>
+
+            <Style x:Key="IO.DataGrid.Standard" TargetType="DataGrid">
+                <Setter Property="Background" Value="{StaticResource IO.Brush.Panel}" />
+                <Setter Property="Foreground" Value="{StaticResource IO.Brush.TextStrong}" />
+                <Setter Property="BorderBrush" Value="{StaticResource IO.Brush.PanelBorder}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="GridLinesVisibility" Value="None" />
+                <Setter Property="RowBackground" Value="Transparent" />
+                <Setter Property="AlternatingRowBackground" Value="{StaticResource IO.Brush.TableRowAlt}" />
+            </Style>
+
+            <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+            <converters:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter" />
+            <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+            <converters:ZeroToVisibilityConverter x:Key="ZeroToVisibilityConverter" />
+            <converters:ConfidenceToBrushConverter x:Key="ConfidenceToBrushConverter" />
+            <converters:IntentToChipBrushConverter x:Key="IntentToChipBrushConverter" />
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
